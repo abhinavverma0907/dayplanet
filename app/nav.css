@@ -1,0 +1,33 @@
+/* nav.css: the orbit between the screens (nav.js). It has no panel: it is part of the sky, with a soft shade behind the words. */
+:root { --side-w: 212px; }
+.side, html.fx .side { background: none; border: 0; }
+.nav-ink, .side-toggle { display: none; }
+.orbit { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; }
+.orbit-line { stroke: color-mix(in oklab, var(--ink) 26%, transparent); stroke-width: 1; }
+.orbit-lit { stroke: var(--acc); stroke-width: 2; stroke-linecap: round; transition: stroke-dashoffset .7s cubic-bezier(.3, .8, .25, 1); }
+.orbit circle { r: 3px; fill: var(--bg); stroke: color-mix(in oklab, var(--ink) 60%, transparent); stroke-width: 1.5; transition: opacity .2s; } .orbit circle.on { opacity: 0; }
+.planet { position: absolute; left: 0; top: 0; z-index: 1; width: 20px; height: 20px; border-radius: 50%; pointer-events: none; offset-rotate: 0deg; offset-anchor: center; transition: offset-distance .7s cubic-bezier(.3, .8, .25, 1);
+  background: radial-gradient(circle at 68% 34%, color-mix(in oklab, var(--acc) 25%, #fff) 0 8%, var(--acc) 42%, color-mix(in oklab, var(--acc) 38%, #060814) 82%); box-shadow: 0 0 18px 2px color-mix(in oklab, var(--acc) 55%, transparent); }
+.planet::after { content: ""; position: absolute; inset: -5px -9px; border: 1.5px solid color-mix(in oklab, var(--acc) 60%, var(--ink)); border-radius: 50%; rotate: -22deg; scale: 1 .34; mask: linear-gradient(#0000 48%, #000 52%); }     /* its ring, only the half in front */
+.side.still :is(.planet, .orbit-lit) { transition: none; }
+
+@media (min-width: 861px) {
+  .side { padding: 26px 0 22px; gap: 4px; } .side::before { content: ""; position: absolute; inset: 0 -70px 0 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, color-mix(in oklab, var(--bg) 78%, transparent), color-mix(in oklab, var(--bg) 55%, transparent) 55%, transparent); }
+  .brand { align-self: start; margin-left: 24px; padding: 0; gap: 0; font-size: 21px; } .brand-mark { display: none; }
+  .find, .find:hover { align-self: start; margin-left: 24px; width: auto; padding: 0; gap: 10px; border: 0; background: none; box-shadow: none; color: var(--mute); } .find:hover { color: var(--ink); } .find .ic { width: 17px; height: 17px; } .find kbd { margin-left: 4px; background: none; border: 0; box-shadow: none; color: var(--faint); font-size: 13px; }
+  .side nav { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; display: grid; gap: 14px; padding: 0; margin: 0; }
+  .side nav button, .side nav button:hover { justify-content: start; height: 48px; padding: 0 0 0 calc(var(--x, 40px) + 26px); background: none; border-radius: 0; color: var(--mute); font: 500 17px/1 var(--sans); transition: color .2s; } .side nav .ic { display: none; }
+  .side nav button span { transition: translate .3s var(--ease), font-size .3s var(--ease); } .side nav button:hover { color: var(--ink); } .side nav button:hover span { translate: 4px 0; }
+  .side nav button[aria-current] { color: var(--ink); font: 640 22px/1 var(--display, var(--sans)); letter-spacing: -.015em; font-variant-numeric: normal; }
+  .side nav button:focus-visible { outline-offset: -4px; border-radius: 10px; }
+  .side-foot { margin: auto 0 0 24px; padding: 0; border: 0; gap: 2px; justify-items: start; } .side-btn, .side-btn:hover { padding: 0; background: none; } .side-btn .ic { width: 17px; height: 17px; } #save { padding: 0; }
+}
+@media (min-width: 861px) and (max-height: 640px) { .side nav { gap: 2px; translate: 0 -42%; } }
+@media (max-width: 860px) {
+  .side { background: color-mix(in oklab, var(--bg) 82%, transparent) !important; border-bottom: 1px solid var(--line) !important; } .brand-mark { display: none; }
+  .side nav { padding-top: 18px; } body { padding-bottom: 104px; } #toast { bottom: 112px; } #focus-pill { bottom: 112px; }     /* room for the orbit above the icons */
+  .planet { width: 14px; height: 14px; } .planet::after { inset: -3px -6px; border-width: 1px; } .orbit circle { r: 2px; }
+  .side nav button[aria-current] { color: var(--ink); background: none; } .side nav button[aria-current] .ic { color: var(--acc); }
+}
+@media (prefers-reduced-motion: reduce) { .planet, .orbit-lit, .side nav button span { transition: none; } }
+@media (forced-colors: active) { .orbit-line, .orbit-lit { stroke: CanvasText; } .planet { background: Highlight; } }

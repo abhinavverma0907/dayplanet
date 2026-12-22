@@ -1,0 +1,32 @@
+/* goals.css: Goals page and its dialogs (goals.js), and the Now / Next hero on Home */
+.goals { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); align-items: start; }
+.goal h3 { font-size: 17px; line-height: 1.4; text-wrap: pretty; } .goal > .btn { justify-self: start; align-self: flex-start; }
+.meter > p { display: flex; align-items: baseline; gap: 7px; margin-bottom: 7px; color: var(--mute); font-size: 16px; } .meter > p b { font: 640 28px/1.1 var(--num, var(--sans)); letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.paced[style] { padding-bottom: 24px; } .paced[style]::after { height: 18px; top: -5px; }
+.paced small { position: absolute; left: var(--at); top: 17px; translate: calc(var(--at) * -1); font-size: 14px; font-weight: 550; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.goal-next { font-size: 16px; line-height: 1.55; color: var(--mute); } .goal-next b { font-weight: 600; color: var(--ink); }
+.goal footer .row { gap: 6px 10px; } .goals-done { margin-top: 8px; } .goals-done > .slot .ic:first-child { color: var(--sage-ink); }
+.goals-done li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto auto; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 16px; color: var(--ink-2); } .goals-done li b { font-weight: 600; font-variant-numeric: tabular-nums; } .tick-ic { display: grid; place-items: center; color: var(--sage-ink); }
+.cf-line { display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--mute); } .cf-line b { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+.wk > header .row { gap: 8px; flex-wrap: nowrap; } .wk .item-tools { margin-left: auto; }
+
+#goal-box { position: fixed; inset: 0; width: 100vw; height: 100dvh; } #goal-box[open] { display: grid; place-items: center; padding: 16px; } #goal-box::backdrop { background: light-dark(rgb(15 15 25 / .28), rgb(0 0 0 / .6)); }
+#goal-box .r-box { width: min(560px, 100%); }
+.s-per { display: flex; align-items: center; gap: 12px; margin: 14px 24px 0; font-size: 16px; color: var(--ink-2); }
+.s-rows li { padding: 0; } .s-rows label { flex: 1; display: flex; align-items: center; gap: 14px; padding: 11px 0; cursor: pointer; } .s-rows span { min-width: 0; } .s-rows b { display: block; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; } .s-rows small { display: block; font-size: 14px; line-height: 1.45; color: var(--mute); overflow-wrap: anywhere; } .s-rows .off b { color: var(--mute); }
+.g-form .r-list { display: grid; gap: 14px; align-content: start; padding-top: 16px; padding-bottom: 18px; } .g-form .r-list > label, .g-form .two label { display: grid; gap: 6px; font-size: 14px; font-weight: 550; color: var(--ink-2); } .g-form label[hidden] { display: none; } .g-form :is(input:not([type=checkbox]), select, textarea) { width: 100%; } .g-form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.g-form .s-rows li { display: flex; gap: 14px; padding: 12px 0; } .m-goal { flex: 1; } .g-form .s-rows label { flex: none; font-size: 14px; color: var(--mute); padding: 0; } .g-form .s-rows label input { width: 76px; }
+.btn[disabled] { opacity: 1; color: var(--mute); background: var(--inset); border-color: var(--line); cursor: default; }
+
+/* ---------- Home: what is on now, what comes next ---------- */
+.hero.now { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
+.hero .hi { display: flex; flex-wrap: wrap; gap: 0 16px; margin-bottom: 24px; font-size: 16px; color: var(--mute); } .hero .hi em { font-style: normal; color: var(--ink); font-weight: 600; } .hero .hi span { white-space: nowrap; }
+.hero .eye { font-size: 16px; font-weight: 600; color: var(--mute); } .hero .eye.on { color: var(--acc); } .hero.now h1 { margin-top: 8px; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.16; text-wrap: balance; overflow-wrap: anywhere; }
+.hero .when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-top: 12px; color: var(--mute); font-size: 16px; } .hero .when b { font: 620 22px/1.2 var(--num, var(--sans)); letter-spacing: -.01em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.then { align-self: stretch; padding-left: 32px; border-left: 1px solid var(--line-2); } .then h2 { font-size: 16px; color: var(--mute); font-weight: 600; } .then li { display: grid; padding: 12px 0; border-bottom: 1px solid var(--line); } .then li:last-child { border-bottom: 0; }
+.then button { display: grid; gap: 4px; min-height: 44px; text-align: left; } .then span { font: 500 15px/1.4 var(--num, var(--sans)); font-variant-numeric: tabular-nums; color: var(--mute); } .then b { font-size: 16px; font-weight: 600; line-height: 1.35; padding-left: 10px; border-left: 3px solid var(--c); } .then button:hover b { color: var(--acc); }
+.hero > .load { grid-column: 1 / -1; padding-top: 18px; border-top: 1px solid var(--line-2); } .hero > .load p { font-size: 16px; }
+.quote-line { display: flex; align-items: center; gap: 4px 8px; font-size: 14px; color: var(--mute); } .quote-line q { font-style: italic; } .quote-line .ibtn { flex: none; }
+.cf .next-c { margin-top: 14px; font-size: 16px; color: var(--ink-2); line-height: 1.5; } .past-dl { margin-top: 10px; }
+@media (max-width: 860px) { .hero.now { grid-template-columns: minmax(0, 1fr); } .then { padding: 18px 0 0; border-left: 0; border-top: 1px solid var(--line-2); } }
+@media (max-width: 560px) { #goal-box[open] { padding: 8px; } .s-per { margin-inline: 16px; } .goals-head { flex-wrap: wrap; } .hero .hi { margin-bottom: 14px; } .g-form .s-rows li { flex-direction: row; align-items: start; } .cf-line { align-items: start; } }

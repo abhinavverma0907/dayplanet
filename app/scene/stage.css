@@ -1,0 +1,34 @@
+/* stage.css: how the page sits on the 3D scene (scene/stage.js). Applies only while html has the class "fx". Loaded last. */
+#stage { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; } #stage canvas { display: block; will-change: transform; }
+html.fx body { position: relative; min-height: 100vh; background: transparent; } html.fx #ambient { display: none; }
+html.fx .side { background: color-mix(in oklab, var(--side) 78%, transparent); }
+/* the hero panels become dark glass, so the scene shows through while text keeps its contrast */
+html.fx :is(.cockpit, .hero) { background: linear-gradient(100deg, transparent 50%, color-mix(in oklab, var(--surface) 80%, transparent) 60%); border-color: var(--line-2); box-shadow: none; }
+html.fx .hero { background: color-mix(in oklab, var(--surface) 72%, transparent); }
+html.fx :is(.tl-b, .alert, .add, .goal, .review) { backdrop-filter: none; }
+/* the ring replaces the drawing; the drawing stays for screen readers */
+.dial.in3d { max-width: 560px; } .dial.in3d > svg { opacity: 0; pointer-events: none; } .hls { position: absolute; inset: 0; pointer-events: none; } .hls span { position: absolute; left: 0; top: 0; font: 600 12.5px var(--sans); color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dc-pct { font: 650 14px/1.2 var(--sans); font-style: normal; font-variant-numeric: tabular-nums; color: var(--ink); }
+.dial.in3d .dc { inset: 25%; } .dial.in3d .dc :is(small, span, em) { color: var(--ink-2); } .dial.in3d .dc.on small { color: var(--acc); }
+.fx-set { display: grid; gap: 6px; } .fx-set > span { font-size: 12.5px; color: var(--mute); } .fx-set .seg button { font-size: 12px; padding: 0 6px; }
+html.rail .fx-set { display: none; }
+@media (max-width: 860px) { .fx-set { display: none; } }   /* on a phone: Search, then "Effects" */
+@media (max-width: 620px) { .dial.in3d .dc { inset: 22%; } .hls span { font-size: 11.5px; } }
+/* accent-coloured text sits on a moving sky here, so it takes the stronger step of the accent */
+html.fx :is(.go, .dd.today span, .hero .eye.on, .then button:hover b, .dc.on small, .insights .now) { color: var(--lav-ink); }
+html.fx .tl-end label { background: none; }
+@media (max-width: 620px) { .dial.in3d .dc em { display: none; } .dial.in3d .dc { gap: 1px; } }   /* the percentage says it already */
+
+/* ---------- moments ---------- */
+html.opening :is(#app, .side) { opacity: 0; } html.fx :is(#app, .side) { transition: opacity .45s ease; }
+html.focusing :is(#app, .side, #focus-pill, #toast) { opacity: 0; } html.focusing #focus { background: none; } html.focusing #focus::before, html.focusing #focus::backdrop { display: none; }
+html.focusing #focus .f-stage { width: min(560px, 74vh, 100%); } html.focusing #focus .f-ring, html.focusing #focus .f-in { opacity: 0; }
+.dd.hit { animation: dd-hit .7s ease-out; } @keyframes dd-hit { 25% { transform: scale(1.14); background: color-mix(in oklab, var(--acc) 40%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .dd.hit { animation: none; } html.fx :is(#app, .side) { transition: none; } }
+/* the dial above the list instead of beside it: the tint starts below the dial */
+@media (max-width: 1100px) { html.fx .cockpit { background: linear-gradient(180deg, transparent min(92vw, 530px), color-mix(in oklab, var(--surface) 80%, transparent) min(104vw, 600px)); } }
+html.focusing #focus .f-side { animation: f-side .7s ease-out both; } @keyframes f-side { 0%, 40% { opacity: 0; transform: translateX(26px); } }     /* the words come in once the ring has passed */
+@media (prefers-reduced-motion: reduce) { html.focusing #focus .f-side { animation: none; } }
+/* halo */ html.fx[data-dark] #app { text-shadow: 0 0 3px var(--bg), 0 0 8px var(--bg); } html.fx #app :is(.btn, .card, .tl-b, .tl-now, .pill, .add, .alert, .thought, .hero) { text-shadow: none; }     /* a star may drift behind words that stand on the open sky */
+html.fx .tl-end label { background: color-mix(in oklab, var(--bg) 88%, transparent); border-radius: 5px; }     /* readable where it crosses a task */
+html.fx .hls span { padding: 1px 7px; border-radius: 9px; background: color-mix(in oklab, var(--bg) 82%, transparent); }     /* the outer ring passes behind the hours */

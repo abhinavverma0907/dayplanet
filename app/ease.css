@@ -1,0 +1,93 @@
+/* ease.css: layout and sizes that keep the controls easy (ease.js, and the parts of Day and Home around "what to do now").
+   Rules: text 16 px, small print 14 px, anything you press at least 44 px; spacing in steps of 4 and 8; one left edge per column.
+   Order: hit areas · what to do now · ring centre · task card · add box · menus and settings · guide · tinted panels · responsive */
+#app { outline: 0; }
+.wide-t, .slim-t { white-space: nowrap; } .slim-t { display: none; }
+:is(.lede, .item-t, .task-text, .task-more, .goal-next, .a-msg, .next-c) { max-width: 70ch; } h2, h3 { text-wrap: balance; }
+
+/* ---------- hit areas: the box is small, the label around it is 44 px ---------- */
+.tap { flex: none; display: grid; place-items: center; width: 44px; min-height: 44px; cursor: pointer; }
+.task > .tap { align-self: start; margin: -10px 0 0 -10px; } .item > .tap { margin-left: -12px; } .goal .row .tap { margin-left: -12px; margin-right: 4px; }
+.all, .task summary, .done-box > summary, .goals-done > summary, .dl-group > .slot { min-height: 44px; }
+.side-toggle::before { content: ""; position: absolute; inset: -10px; border-radius: 50%; }
+.quote-line .ibtn { margin-block: -8px; }
+/* the tick: cinema.css times these for a box that sits directly in the card */
+@media (prefers-reduced-motion: no-preference) { .just .big { animation-duration: var(--t-large, .32s); } .just .big::after { animation-duration: .4s; } }
+
+/* ---------- what do I do now ---------- */
+/* the colour bar sits in the gutter, so the words share one left edge with the lines below */
+.cockpit > .now { min-width: 0; margin-left: -20px; padding-left: 16px; border-left: 4px solid var(--k, var(--line-2)); }
+.cockpit .eye { font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--mute); } .cockpit > .now.on > .eye { color: var(--lav-ink); }
+.cockpit > .now > h2 { margin-top: 4px; font: 640 clamp(26px, 2.5vw, 34px)/1.16 var(--display, var(--sans)); font-variant-numeric: normal; letter-spacing: -.015em; text-wrap: balance; overflow-wrap: break-word; }
+.cockpit > .now > .when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; } .cockpit > .now > .when b { font: 620 22px/1.2 var(--num, var(--sans)); letter-spacing: -.01em; color: var(--ink); }
+.cockpit > .now > .row { margin-top: 20px; } :is(.cockpit, .hero) > .now .row, .hero.now .row { gap: 12px; }
+.big-btn { min-height: 52px; min-width: 128px; padding: 0 24px; font-size: 17px; font-weight: 600; } .big-btn .ic { width: 18px; height: 18px; }
+.cockpit { grid-template-areas: "dial now" "dial line"; grid-template-rows: auto 1fr; gap: 24px 32px; padding: 32px; }
+.cockpit > .now { grid-area: now; } .cp-dial { grid-area: dial; } .cp-line { grid-area: line; gap: 16px; }
+.tl { mask-image: linear-gradient(transparent, #000 14px); }     /* no half-cut hour at the top edge */
+.load p { flex: 1 1 260px; } .tl-hint { font-size: 14px; color: var(--mute); }
+
+/* ---------- ring centre: state, time, percentage, with air around them ---------- */
+.dc > * { max-width: 100%; } .dc small { line-height: 1.4; } .dc > span { line-height: 1.3; }
+.dc-pct { margin-top: 12px; font: 600 18px/1.3 var(--num, var(--sans)); } .dc em:not(.dc-pct) { font-size: 14px; line-height: 1.4; }
+.dc.peek > b { font-size: 24px; } .hls { overflow: clip; overflow-clip-margin: 16px; }     /* after a resize the hours stay at their old places until the scene draws again; they must not widen the page */
+.dial.in3d .hls span { font: 600 14px var(--num, var(--sans)); color: var(--ink); padding: 0 4px; border-radius: 6px; background: color-mix(in oklab, var(--bg) 60%, transparent); }     /* readable where the ring's lines pass behind */
+
+/* ---------- task card: check | text | buttons ---------- */
+.task { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px 16px; padding: 18px 14px 14px; }
+.task-main { padding-top: 0; } .task-text { font-weight: 600; } .task-more { font-size: 16px; }
+.task-top { font-size: 16px; } .task-top .meta { gap: 6px; font-size: 15px; white-space: nowrap; }
+.task-top :is(.when, .len) { font-family: var(--num, var(--sans)); font-variant-numeric: tabular-nums; } .list .task-top .when { min-width: 140px; color: var(--ink-2); } .list .task-top .len { min-width: 84px; }
+.task-tools { display: flex; align-items: flex-start; gap: 4px; margin: -10px -6px -10px 0; }
+.task-tools .go { background: none; color: var(--ink-2); font-weight: 550; } .task-tools .go:hover { background: var(--hover); color: var(--ink); }
+.task summary { font-size: 15px; } .task details, .task details[open] { margin: 0; } .folds { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 4px; } .folds:empty { display: none; } .folds > [open] { flex: 1 1 100%; margin-bottom: 8px; } .task .item { font-size: 16px; }
+.card .task { grid-template-columns: 34px minmax(0, 1fr); row-gap: 0; padding-bottom: 8px; } .card .task-tools { grid-column: 2; margin: 0 0 0 -12px; } .events small { display: block; margin-top: 2px; }
+#toast { width: max-content; }
+.goal-top { flex-wrap: wrap; gap: 8px 12px; } .alert > .all { flex: none; padding: 0 4px; font-size: 15px; } .bar-head > .row:last-child > .btn.soft:last-child, .card > header > .btn.soft:last-child { margin-right: -12px; }
+
+/* ---------- add box ---------- */
+.add-line > .btn { flex: none; } .adder { min-width: 0; }
+.chip { display: inline-block; height: 44px; padding: 0 14px; line-height: 42px; white-space: nowrap; border-radius: 99px; font-size: 16px; font-weight: 550; color: var(--ink); background: var(--card); border: 1px solid var(--edge); font-variant-numeric: tabular-nums; }
+.chip::first-letter { text-transform: uppercase; } .chip:hover { background: var(--hover); border-color: var(--ink-2); }
+.chip.link { padding: 0 8px; border-color: transparent; background: none; color: var(--ink-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+/* a long path breaks after a slash (soft() in app.js); this is the net for any other long word */
+:is(.alert, .events, .then, .dl p, .goal h3, .item-t, .r-t, .s-row, .p-t, .menu-h) { overflow-wrap: anywhere; }
+.alert .n-t { display: block; } .alert .n-t + .n-t { margin-top: 4px; }
+.add-say { margin-right: 4px; overflow-wrap: anywhere; } .add-warn { flex-basis: 100%; color: var(--warn); font-weight: 550; }
+
+/* ---------- menus and settings ---------- */
+.menu, #guide { position: fixed; inset: auto; margin: 0; border: 1px solid var(--line-2); border-radius: 14px; color: var(--ink); background: var(--raise); box-shadow: var(--sh3); font-weight: 400; }
+.menu { width: min(320px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto; padding: 8px; scrollbar-width: thin; }
+.menu:popover-open { display: grid; } .mi { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 6px 12px; border-radius: 8px; font-size: 16px; font-weight: 500; line-height: 1.35; color: var(--ink); text-align: left; }
+.mi:hover { background: var(--hover); } .mi .ic { color: var(--mute); } .mi small { display: block; font-size: 14px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.menu :focus-visible { outline-offset: -2px; } .menu-h { padding: 8px 12px 8px; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--mute); text-wrap: balance; } .menu-n { padding: 4px 12px 8px; color: var(--ink-2); }
+.menu hr { width: 100%; margin: 8px 0; border: 0; border-top: 1px solid var(--line); }
+.m-days { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 12px 12px; } .m-days .btn { padding: 0 4px; font-variant-numeric: tabular-nums; }
+.m-date, .m-time { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px; padding: 4px 12px 12px; } .m-time { grid-template-columns: 1fr 1fr auto; }
+:is(.m-date, .m-time) label { display: grid; gap: 4px; min-width: 0; font-size: 14px; font-weight: 550; color: var(--ink-2); } :is(.m-date, .m-time) .field { width: 100%; font-size: 16px; font-weight: 400; }
+#settings { width: min(360px, calc(100vw - 16px)); padding: 12px; } #settings .menu-h { padding: 8px 0; } #settings .mi { padding-inline: 8px; } #settings .fx-set { display: grid; gap: 0; margin-top: 8px; } #settings .seg button { font-size: 15px; padding: 0 6px; }
+
+/* ---------- guide ---------- */
+#guide { width: min(360px, calc(100vw - 16px)); padding: 20px; overflow: visible; border-color: var(--acc); }
+#guide h2 { margin: 4px 0 8px; } #guide p { color: var(--ink-2); } #guide .g-n { font-size: 14px; color: var(--mute); } #guide .row { margin-top: 16px; }
+#guide::before { content: ""; position: absolute; left: var(--tip, 24px); width: 14px; height: 14px; margin-left: -7px; rotate: 45deg; background: var(--raise); border: solid var(--acc); }
+#guide[data-side=below]::before { top: -8px; border-width: 1px 0 0 1px; } #guide[data-side=above]::before { bottom: -8px; border-width: 0 1px 1px 0; }
+.g-on { outline: 3px solid var(--acc); outline-offset: 4px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .cockpit { grid-template-areas: "now" "dial" "line"; grid-template-rows: none; }
+  /* over the 3D scene the text parts carry their own tint, because the ring is now between them */
+  html.fx .cockpit.cockpit { background: none; } html.fx .cockpit > :is(.now, .cp-line) { padding: 16px; border-radius: 12px; background: color-mix(in oklab, var(--surface) 82%, transparent); } html.fx .cockpit > .now { margin-left: 0; }
+}
+@media (max-width: 860px) {
+  .task { grid-template-columns: 34px minmax(0, 1fr); row-gap: 0; padding-bottom: 8px; } .task-tools { grid-column: 2; margin: 0 0 0 -12px; }
+}
+@media (max-width: 620px) {
+  .slim-t { display: inline; } .wide-t { display: none; }
+  .cockpit { padding: 16px; } .cockpit > .now { margin-left: -16px; padding-left: 12px; } .cockpit > .now > h2 { font-size: 26px; } .now .row > .big-btn { flex: 1 1 40%; min-width: 0; padding: 0 12px; } .hero .row > .btn.soft { flex-basis: 100%; }
+  .task { padding: 16px 10px 8px; } .list .task-top .when { min-width: 124px; } .list .task-top .len { min-width: 60px; }
+  .dayhead-top .row > * { flex: 1 1 auto; } .dayhead-top .row { width: 100%; }
+  .add-line { flex-wrap: wrap; padding: 4px 4px 4px 12px; } .add-line > input[type=text] { flex: 1 1 calc(100% - 40px); } .add-line > .btn { flex: 1 1 100%; margin-left: -8px; } .add-more label { flex: 1 1 120px; } .add-more .field, .add-more [type=number] { width: 100%; }
+  .ibtn.lg { padding: 0 10px; }
+}

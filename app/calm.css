@@ -1,0 +1,17 @@
+/* calm.css — loaded last. Declutter pass (21 Dec): the title leads, everything else is quieter,
+   steps stay folded until opened. The card's columns and its buttons are in ease.css. */
+
+/* task: title first, then the detail line, then the small tags */
+.task-main { display: flex; flex-direction: column; min-width: 0; }
+.task-text { order: -2; margin: 0; font-size: 17px; line-height: 1.4; }
+.task-more { order: -1; margin: 3px 0 0; font-size: 14px; line-height: 1.45; color: var(--mute); overflow-wrap: anywhere; }
+.task-top { order: 0; margin-top: 8px; gap: 4px 16px; min-height: 0; font-size: 14px; }
+.task-top .meta { font-size: 14px; color: var(--mute); gap: 4px; }
+.task details { margin-top: 6px; }
+.task details[open] { margin-top: 8px; }
+
+/* steps: one tidy column instead of a two-column wall */
+.task .items { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 4px; }
+.task .item { font-size: 14px; }
+
+h3.slot { margin-top: 24px; }

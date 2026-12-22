@@ -1,0 +1,8 @@
+/* setup.css: the setup dialog (setup.js). It uses the same box as the goal form. */
+#setup { position: fixed; inset: 0; width: 100vw; height: 100dvh; } #setup[open] { display: grid; place-items: center; padding: 16px; } #setup::backdrop { background: light-dark(rgb(15 15 25 / .28), rgb(0 0 0 / .6)); }
+#setup .r-box { width: min(560px, 100%); }
+.su-cats { border: 0; margin: 0; padding: 0; } .su-cats legend { padding: 0; margin-bottom: 6px; font-size: 14px; font-weight: 550; color: var(--ink-2); } .su-cats ul { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+.su-cats li { display: flex; align-items: center; gap: 10px; } .su-cats li .field { flex: 1; min-width: 0; } .su-cats li small { flex: none; width: 82px; text-align: center; font-size: 14px; color: var(--mute); }
+.su-cats [type=color] { flex: none; width: 44px; height: 44px; padding: 6px; border: 1px solid var(--edge); border-radius: 10px; background: var(--card); cursor: pointer; }
+.su-note { margin: 0; font-size: 14px; line-height: 1.5; color: var(--mute); }
+@media (max-width: 560px) { #setup[open] { padding: 8px; } }

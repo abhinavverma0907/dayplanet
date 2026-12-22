@@ -1,0 +1,14 @@
+/* smart.css: the contest, slipping-task and evening-review dialog (smart.js), quick add's reading of your text, planned against real time */
+#smart { position: fixed; inset: 0; width: 100vw; height: 100dvh; } #smart[open] { display: grid; place-items: center; padding: 16px; } #smart::backdrop { background: light-dark(rgb(15 15 25 / .28), rgb(0 0 0 / .6)); }
+#smart .r-box { width: min(600px, 100%); } #smart .r-list select { flex: 0 1 230px; min-width: 0; } #smart .sub b { color: var(--ink); font-weight: 650; }
+.s-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0; font-size: 16px; color: var(--ink-2); } .s-row > span { min-width: 0; overflow-wrap: anywhere; } .s-row small { display: block; font-size: 14px; color: var(--mute); } .s-row .field { flex: none; width: 150px; } .s-row .field[type=number], .s-row .field[inputmode] { width: 90px; }
+.s-field { display: grid; gap: 6px; padding: 8px 0; font-size: 16px; color: var(--ink-2); } .s-field .field { width: 100%; }
+.s-how { padding: 16px 0 6px; } .s-how .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; } .s-note { padding: 8px 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); } .s-note strong { color: var(--warn); font-weight: 650; }
+.s-in { display: grid; place-items: center; width: 16px; flex: none; color: var(--mute); } .s-in .ic { width: 14px; height: 14px; }
+#smart details { margin-top: 8px; border-top: 1px solid var(--line); } #smart summary { padding: 12px 0; font-size: 16px; color: var(--ink-2); cursor: pointer; }
+.add-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; } .add-hint b { color: var(--ink); font-weight: 600; } .add-hint .btn { padding: 0 12px; }
+.times li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; padding: 10px 0 10px 12px; border-left: 3px solid var(--c); font-size: 16px; } .times li + li { margin-top: 8px; } .times b { font-weight: 600; } .times span { color: var(--ink-2); } .times small { grid-column: 1 / -1; font-size: 14px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.alert.nudge > .ic { color: var(--ink-2); background: var(--inset); } .alert.nudge b { color: var(--mute); }
+.next-c .btn { margin-top: 10px; }
+@media (prefers-reduced-motion: no-preference) { #smart[open] .p-box { animation: pop-in .2s var(--ease); } }
+@media (max-width: 560px) { #smart[open] { padding: 8px; } #smart .r-list select { flex: none; width: 100%; } .times li { grid-template-columns: minmax(0, 1fr); } .add-hint .btn { flex: none; white-space: normal; padding-block: 8px; text-align: left; } }

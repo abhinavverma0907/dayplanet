@@ -1,0 +1,117 @@
+/* cinema.css: the motion layer and the parts of the shell that move. Loaded last.
+   Only transform, opacity, clip-path and colour animate, and everything stops under prefers-reduced-motion.
+   Glow is kept for one thing: "now" (the hand on the day dial). */
+
+/* ---------- one easing, three durations. visuals.js has the same numbers for its glides (EASE, T_SMALL, T_LARGE) ---------- */
+:root {
+  --ease: cubic-bezier(.2, .8, .2, 1); --spring: var(--ease);
+  --t-quick: .15s;    /* hover and colour */
+  --t-small: .2s;     /* a control, a section, one thing coming or going */
+  --t-large: .32s;    /* a thing that changes place, a page, a dialog */
+}
+
+/* ---------- stars (cinema.js), dark themes only ---------- */
+html[data-dark] { background: var(--bg); }
+html[data-dark] body { background: transparent; }
+#ambient { position: fixed; inset: 0; z-index: -1; width: 100vw; height: 100vh; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
+[data-dark] #ambient.on { opacity: 1; }
+
+/* ---------- now ---------- */
+.hand line { stroke: var(--acc); } .hand circle { fill: var(--acc); filter: drop-shadow(0 0 5px var(--acc)); }
+
+/* ---------- sidebar: collapses to an icon rail ---------- */
+.nav-ink::before { content: ""; position: absolute; left: -12px; top: 22%; bottom: 22%; width: 3px; border-radius: 0 3px 3px 0; background: var(--acc); }
+.side-toggle { position: absolute; top: 18px; right: -12px; z-index: 2; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: var(--mute); background: var(--raise); border: 1px solid var(--line-2); box-shadow: var(--sh1); opacity: 0; transition: opacity var(--t-quick), color var(--t-quick), rotate var(--t-large) var(--ease); }
+.side:hover .side-toggle, .side-toggle:focus-visible { opacity: 1; } .side-toggle:hover { color: var(--ink); }
+.side-toggle .ic { width: 14px; height: 14px; }
+html.rail { --side-w: 72px; }
+html.rail .side-toggle { rotate: 180deg; }
+html.rail :is(.brand-name, .find span, .find kbd, nav button span, .side-btn span, .swatches, #save) { opacity: 0; pointer-events: none; width: 0; overflow: hidden; white-space: nowrap; }
+html.rail .seg { flex-direction: column; }
+:is(.brand-name, .find span, .find kbd, nav button span, .side-btn span) { transition: opacity var(--t-small); }
+.nav-ink { transition: transform var(--t-large) var(--ease); }
+@media (max-width: 860px) { .side-toggle, .nav-ink::before { display: none; } html.rail { --side-w: 236px; } }
+
+/* ---------- press ripple ---------- */
+.btn, .ibtn, .go { position: relative; overflow: hidden; isolation: isolate; }
+.rip { position: absolute; z-index: -1; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; pointer-events: none; background: currentColor; opacity: .18; animation: rip var(--t-large) var(--ease) forwards; }
+@keyframes rip { to { transform: scale(var(--s, 16)); opacity: 0; } }
+
+/* ---------- month slides the way you moved ---------- */
+[data-mdir] .cal .grid > .cell, [data-mdir] .cal .grid > span { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-mdir="1"] .enter .cal .grid { animation: mnext var(--t-large) var(--ease); }
+  [data-mdir="-1"] .enter .cal .grid { animation: mprev var(--t-large) var(--ease); }
+  @keyframes mnext { from { opacity: 0; transform: translateX(28px); } }
+  @keyframes mprev { from { opacity: 0; transform: translateX(-28px); } }
+}
+
+/* ---------- controls ---------- */
+:is(nav button, .side-btn, .btn, .ibtn, .go, .find, .field, .add, .cell, .item, .goal, .prio, .dl, .task, .arc, .task-tools, .item-tools, .f-len button, .swatches button) { transition-duration: var(--t-quick); }
+input[type=checkbox], input[type=checkbox]::before, input.switch[type=checkbox]::before { transition-duration: var(--t-small); }
+/* the pressed look of a segmented control is a pill of its own, so it can slide to the next choice (cinema.js) */
+.seg { isolation: isolate; } .seg button { position: relative; transition: color var(--t-quick); }
+.seg button[aria-pressed=true], .r-list .seg button[aria-pressed=true] { background: none; box-shadow: none; }
+.seg button[aria-pressed=true]::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--raise); box-shadow: var(--sh1), 0 0 0 1px var(--line); }
+.r-list .seg button[aria-pressed=true]::before { box-shadow: inset 0 0 0 1.5px var(--acc); }
+/* bars slide inside their track instead of changing width; rings and lines are drawn faster */
+.bar i { width: 100%; transform: translateX(calc((var(--v, 0) - 100) * 1%)); transition: transform var(--t-large) var(--ease); }
+.ring .val { transition-duration: .45s; } .cell::before { transition: none; }
+.seg-t::before, .seg-t::after { transition: scale var(--t-quick) var(--ease); }
+.seg-t:is(:hover, :focus-visible)::before, .seg-t:is(:hover, :focus-visible)::after { height: 8px; scale: 1 1.75; }
+.task-text > span { transition: background-size var(--t-large) var(--ease), color var(--t-small); }
+/* sections: the height changes at once, cinema.js moves what is below and uncovers the content */
+details::details-content, details[open]::details-content { height: auto; transition: none; }
+
+/* ---------- dialogs: fade and scale in, and a real exit that never blocks a click ---------- */
+dialog, dialog::backdrop { transition: opacity var(--t-small) var(--ease), scale var(--t-small) var(--ease), display var(--t-small) allow-discrete, overlay var(--t-small) allow-discrete; }
+dialog:not([open]) { opacity: 0; scale: .98; } dialog:not([open]), dialog:not([open])::backdrop { pointer-events: none; }
+dialog[open] { opacity: 1; scale: 1; }
+dialog::backdrop { opacity: 0; background-color: light-dark(rgb(20 25 45 / .35), rgb(0 0 0 / .66)); } dialog[open]::backdrop { opacity: 1; }
+@starting-style { dialog[open] { opacity: 0; scale: .98; } dialog[open]::backdrop { opacity: 0; } }
+/* the box stays where it is while its dialog fades out */
+:is(#rescue, #smart, #auto, #goal-box):not([open]) { place-items: center; padding: 16px; } #palette:not([open]) { justify-items: center; align-items: start; padding: 14vh 16px 16px; }
+@media (max-width: 560px) { :is(#rescue, #smart, #goal-box):not([open]) { padding: 8px; } }
+#toast { transition: transform var(--t-small) var(--ease), opacity var(--t-small), visibility var(--t-small); } #toast:not(.on) { transform: translate(-50%, 14px); }
+#focus-pill { transition: transform var(--t-large) var(--ease), opacity var(--t-small), visibility var(--t-large); }
+#tip { transition-duration: var(--t-quick); }
+::view-transition { pointer-events: none; }          /* a theme change must not swallow the next click */
+
+/* ---------- HUD details, only with the 3D scene (cinema.js adds the elements) ---------- */
+.edge { display: none; }
+html.fx .dial { max-width: 560px; }     /* the ring's size from the first layout on: stage.js marks the dial after the glides are measured */
+@media (prefers-reduced-motion: no-preference) {
+  html.fx .cockpit { position: relative; }
+  html.fx .edge { display: block; position: absolute; inset: 0; z-index: 1; padding: 1.5px; border-radius: inherit; overflow: clip; pointer-events: none; container-type: size; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+  html.fx .edge::before { content: ""; position: absolute; left: 50%; top: 50%; width: calc(100cqw + 100cqh); aspect-ratio: 1; margin: calc(-50cqw - 50cqh) 0 0 calc(-50cqw - 50cqh); background: conic-gradient(transparent 0 68%, color-mix(in oklab, var(--acc) 55%, transparent) 88%, light-dark(var(--acc), color-mix(in oklab, var(--acc) 35%, #fff)) 97%, transparent); will-change: transform; animation: edge-light 14s linear var(--at, 0s) infinite; }
+  @keyframes edge-light { to { transform: rotate(1turn); } }
+  /* a dialog's box may scroll, so its light is a sibling laid over it */
+  html.fx dialog { anchor-scope: --box; } html.fx dialog .p-box { anchor-name: --box; }
+  html.fx dialog > .edge { position-anchor: --box; inset: anchor(top) anchor(right) anchor(bottom) anchor(left); border-radius: 14px; }
+}
+.digit { position: relative; display: inline-block; height: 1lh; overflow: clip; -webkit-text-fill-color: transparent; }
+.digit::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0"; position: absolute; left: 0; top: 0; white-space: pre; -webkit-text-fill-color: currentColor; }
+.tilt.tilt.tilt { position: relative; isolation: isolate; overflow: visible; background: none; border-color: transparent; box-shadow: none; transition: none; }
+.plate { position: absolute; z-index: -1; pointer-events: none; will-change: transform; }
+.plate::after { content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity var(--t-small); background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 50%), light-dark(color-mix(in oklab, var(--acc) 7%, transparent), rgb(255 255 255 / .055)), transparent); }
+.plate.on::after { opacity: 1; }
+
+/* ---------- entrances and the tick. Everything has ended within half a second, delays included ---------- */
+.ghost { pointer-events: none; margin: 0; z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(#palette, #auto, #rescue, #smart)[open] .p-box, #focus[open], #focus[open] .f-stage { animation: none; }     /* the dialog itself moves; these played again on every redraw inside it */
+  .enter > *, .enter :is(.goal, .wk) { animation-duration: var(--t-large); }
+  .enter .cell { animation-duration: var(--t-small); animation-delay: calc(var(--n) * 6ms); }
+  .enter .cell::before { animation: fill var(--t-large) var(--ease) .1s backwards; transform-origin: bottom; } @keyframes fill { from { transform: scaleY(0); } }
+  .enter .seg-t::after { animation-duration: var(--t-large); animation-delay: min(var(--n) * 15ms, .15s); transform-origin: left; } @keyframes fillx { from { transform: scaleX(0); } }
+  .enter .pin { animation-duration: var(--t-large); animation-delay: min(var(--n) * 15ms, .15s); }
+  .enter .ln { animation-duration: .45s; animation-delay: 0s; } .enter .area { animation-duration: .3s; animation-delay: .15s; } .enter .end { animation-duration: var(--t-small); animation-delay: .25s; }
+  .enter .colv i { animation-duration: var(--t-large); animation-delay: min(var(--n) * 6ms, .15s); } .enter .split-bar { animation-duration: var(--t-large); animation-delay: min(var(--n) * 20ms, .15s); } .enter .heat i { animation-duration: var(--t-small); animation-delay: min(var(--n) * 10ms, .25s); }
+  .just { animation-duration: .4s; } .just > input.big { animation-duration: var(--t-large); } .just > input.big::after { animation-duration: .4s; }
+}
+
+/* ---------- reduced motion: every change is instant ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::backdrop, ::details-content, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; }
+  :is(.btn, .ibtn, .go, input[type=checkbox]):active, .swatches button:hover { transform: none; } .pin:hover { scale: 1; }
+}

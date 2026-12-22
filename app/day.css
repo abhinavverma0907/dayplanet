@@ -1,0 +1,76 @@
+/* day.css: the Day page (day.js). Order: header · cockpit · dial · centre · legend · timeline · add hint · responsive */
+.day-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.day-top .focus { width: 100%; }
+.days { display: flex; gap: 4px; }
+.dd { position: relative; display: flex; align-items: baseline; gap: 6px; min-height: 44px; padding: 10px 12px; line-height: 1.4; border-radius: 8px; color: var(--mute); font-size: 16px; font-weight: 550; border: 1px solid transparent; }
+.dd b { color: var(--ink-2); font-weight: 600; } .dd:hover { background: var(--hover); }
+.dd.today span { color: var(--acc); font-weight: 650; } .dd.sel { border-color: var(--edge); background: var(--hover); } .dd.sel b { color: var(--ink); }
+.due-flag { font-style: normal; font-size: 14px; font-weight: 650; white-space: nowrap; color: var(--due); }
+
+/* ---------- cockpit: the one hero of the page ---------- */
+.cockpit { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 28px; padding: 22px 24px 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--sh1); }
+.cp-dial { display: grid; align-content: center; justify-items: center; gap: 12px; min-width: 0; }
+.cp-line { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.load { font-size: 16px; font-weight: 500; line-height: 1.45; color: var(--ink-2); } .load strong { color: var(--warn); font-weight: 650; }
+
+/* ---------- dial ---------- */
+.dial { position: relative; width: 100%; max-width: 500px; } .dial svg { display: block; width: 100%; overflow: visible; }
+.dl-rail { fill: none; stroke: var(--inset); } .dl-open { fill: color-mix(in oklab, var(--acc) 13%, var(--inset)); } .dl-edge { fill: none; stroke: var(--edge); stroke-width: 1; }
+.dl-tick { stroke: var(--edge); stroke-width: 1; } .dl-tick.big { stroke: var(--mute); stroke-width: 1.5; }
+.dial text { font: 550 13.5px var(--num, var(--sans)); fill: var(--mute); text-anchor: middle; }
+.dl-contest { fill: var(--ink-2); }
+/* blocks: outline = to do, dashed = carried over, solid = now, muted solid = done, grey outline = its time has gone */
+.arc { cursor: pointer; stroke: var(--c); stroke-width: 1.75; stroke-linejoin: round; fill: color-mix(in oklab, var(--c) 30%, var(--surface)); transition: fill .18s, opacity .18s; }
+.arc.auto { fill: color-mix(in oklab, var(--c) 12%, var(--surface)); }
+.arc.carried { stroke-dasharray: 5 3.5; }
+.arc.now { fill: var(--c); stroke-dasharray: none; filter: drop-shadow(0 0 6px color-mix(in oklab, var(--c) 70%, transparent)); }
+.arc.done { fill: var(--c-dim); stroke: none; }
+.arc.missed { fill: url(#gone); stroke: var(--mute); } #gone path { stroke: var(--mute); stroke-width: 1.5; }
+.dial.some .arc:not(.lit) { opacity: .4; } .arc.lit, .arc:hover { fill: var(--c); stroke-dasharray: none; }
+.hand path { stroke: var(--acc); stroke-width: 2.5; stroke-linecap: round; } .hand { pointer-events: none; }
+
+/* ---------- centre: what matters now ---------- */
+.dc { position: absolute; inset: 25%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; pointer-events: none; } .dc .btn { pointer-events: auto; margin-top: 8px; }
+.dc small { font-size: 16px; font-weight: 600; color: var(--mute); } .dc.on small { color: var(--acc); }
+.dc h2 { max-width: 92%; font-size: 17px; line-height: 1.3; font-weight: 600; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.dc > b { font: 640 clamp(28px, 3vw, 40px)/1.15 var(--num, var(--sans)); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; } .dc.peek > b { font-size: clamp(18px, 2vw, 23px); letter-spacing: -.02em; }
+.dc > span { font-size: 16px; color: var(--mute); } .dc em { margin-top: 0; font-style: normal; font-size: 14px; color: var(--mute); }
+
+.dl-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; font-size: 14px; color: var(--mute); } .dl-key li { display: flex; align-items: center; gap: 7px; }
+.dl-key i { width: 16px; height: 10px; border-radius: 3px; border: 1.5px solid var(--mute); } .dl-key .later { background: color-mix(in oklab, var(--mute) 34%, var(--surface)); } .dl-key .carried { border-style: dashed; } .dl-key .now { background: var(--acc); border-color: var(--acc); } .dl-key .done { background: var(--mute); } .dl-key .missed { background: repeating-linear-gradient(135deg, var(--mute) 0 1px, transparent 1px 4px); } .dl-key .contest { height: 4px; border: 0; background: var(--ink-2); }
+
+/* ---------- timeline ---------- */
+.tl { position: relative; flex: 1 1 320px; height: 320px; min-height: 0; overflow: auto; scrollbar-width: thin; outline: 0; padding: 10px 0; }
+.tl-in { position: relative; }
+.tl-h { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--faint); line-height: 1; font-family: var(--num, var(--sans)); } .tl-h:not(:empty) { padding-top: 5px; }
+.tl-past { position: absolute; inset: 0 0 auto 66px; background: repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 7px); }
+.tl-lane { position: absolute; inset: 0 4px 0 70px; } .has-c .tl-lane { right: 34px; }
+.tl-b { position: absolute; left: calc(100% / var(--ls) * var(--l)); width: calc(100% / var(--ls) - 3px); display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 10px; padding: 5px 10px 0 18px; overflow: hidden; border-radius: 7px; border: 1.5px solid var(--c); background: color-mix(in oklab, var(--c) 26%, var(--surface)); font-size: 14px; line-height: 1.35; cursor: grab; user-select: none; -webkit-user-select: none; }
+.tl-b b { font-weight: 600; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .tl-b span { color: var(--ink-2); font-size: 14px; white-space: nowrap; }
+.tl-b.auto { background: color-mix(in oklab, var(--c) 9%, var(--surface)); } .tl-b.carried { border-style: dashed; }
+.tl-b.now { border-style: solid; background: color-mix(in oklab, var(--c) 40%, var(--surface)); box-shadow: inset 4px 0 0 var(--c); }
+.tl-b.done { border-color: transparent; background: var(--hover); cursor: pointer; } .tl-b.done b { color: var(--mute); text-decoration: line-through; } .tl-b.done span { color: var(--mute); }
+.tl-b span { font-family: var(--num, var(--sans)); } .tl-b.narrow span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; } .tl-b:is(.narrow.thin, .name-only) span { display: none; }
+.tl-b.missed { border-color: var(--edge); background: var(--surface); }
+.tl-b[data-fixed] { cursor: pointer; padding-left: 10px; }
+.tl-b.thin { flex-wrap: nowrap; align-items: center; align-content: center; padding-top: 0; } .tl-b.thin b { flex: 0 1 auto; min-width: 0; } .tl-b.thin .tl-grip::before { top: calc(50% - 6px); } .tl-b.tiny { line-height: 1; } .tl-b.tiny :is(b, span) { line-height: 1.15; } .tl-b.tiny .tl-grip::before { height: 4px; top: calc(50% - 2px); }
+.tl-b.lit { outline: 2px solid var(--acc); outline-offset: 1px; z-index: 2; } .tl-b:focus-visible { z-index: 3; }
+.tl-b.dragging { z-index: 5; cursor: grabbing; box-shadow: var(--sh2); background: color-mix(in oklab, var(--c) 40%, var(--surface)); }
+.tl-grip { position: absolute; left: 0; top: 0; bottom: 0; width: 16px; touch-action: none; cursor: grab; } .tl-grip::before { content: ""; position: absolute; left: 5px; top: 7px; width: 7px; height: 12px; max-height: calc(100% - 8px); background: radial-gradient(circle, var(--c) 1.1px, transparent 1.5px) 0 0 / 4px 4px; }
+.tl-size { position: absolute; left: 16px; right: 0; bottom: 0; height: 7px; cursor: ns-resize; touch-action: none; } .tl-size::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: 26px; height: 2px; margin-left: -21px; border-radius: 2px; background: var(--c); opacity: 0; } .tl-b:hover .tl-size::after, .tl-b:focus .tl-size::after { opacity: 1; } .thin .tl-size { height: 4px; } .thin .tl-size::after { display: none; }
+.tl-c { position: absolute; right: 4px; width: 24px; border-radius: 6px; border: 1px solid var(--edge); background: var(--inset); overflow: hidden; z-index: 5; } .tl-c span { position: absolute; inset: 8px 0; writing-mode: vertical-rl; display: flex; align-items: center; justify-content: flex-start; font-size: 14px; font-weight: 550; color: var(--ink-2); white-space: nowrap; }
+.tl-now { position: absolute; left: 0; right: 0; height: 0; border-top: 2px solid var(--acc); z-index: 4; pointer-events: none; } .tl-now b { position: absolute; left: 0; top: -11px; padding: 0 5px; border-radius: 5px; font: 600 14px/22px var(--num, var(--sans)); color: var(--on-acc); background: var(--acc); }
+.tl-end { position: absolute; left: 66px; right: 0; height: 0; border-top: 1.5px dashed var(--edge); z-index: 1; } .tl-end label { position: absolute; right: 4px; top: 4px; display: flex; align-items: center; gap: 4px; font-size: 14px; color: var(--mute); background: var(--surface); padding: 0 4px; } .has-c .tl-end label { right: 34px; }
+.tl-end input { border: 0; background: none; padding: 2px; border-radius: 5px; font-size: 14px; color: var(--ink-2); } .tl-end input:hover { background: var(--hover); }
+input[type=time]::-webkit-calendar-picker-indicator { display: none; }
+
+.add-hint { margin: 8px 0 0; font-size: 16px; line-height: 1.4; color: var(--ink-2); min-height: 44px; }
+.alert.contest { flex-wrap: wrap; } .alert.contest > span { flex: 1 1 200px; } .alert small { display: block; font-weight: 500; } 
+.task.lit { background-color: var(--hover); } .task.lit::after { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: var(--acc); }
+
+@media (max-width: 1100px) { .dd { flex: 1 1 0; min-width: 0; flex-wrap: wrap; justify-content: center; gap: 0 6px; padding-inline: 4px; } .cockpit { grid-template-columns: minmax(0, 1fr); } .cp-line .tl { flex: none; } }
+@media (max-width: 620px) {
+  .days { gap: 0; } .dd { flex: 1 1 0; min-width: 0; flex-direction: column; align-items: center; gap: 0; padding: 4px 0; } .due-flag { font-size: 14px; letter-spacing: -.02em; }
+  .cockpit { padding: 16px; gap: 24px; border-radius: 16px; } .dc { inset: 24%; gap: 0; } .dc h2 { font-size: 16px; } .dc > b { font-size: 26px; } .dial text { font-size: 18px; }
+  .tl { flex: none; height: 320px; } .tl-lane { left: 70px; } .tl-past, .tl-end { left: 66px; } .tl-grip { width: 22px; } .tl-b { padding-left: 24px; } .tl-size { height: 12px; }
+}

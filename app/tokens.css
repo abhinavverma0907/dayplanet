@@ -1,0 +1,59 @@
+/* tokens.css: every colour in the planner. Loaded first. Checked by the contrast test: text is at least 4.5:1, graphics and
+   control outlines at least 3:1, in every theme.
+   Rules: one accent per theme · category colours only for categories · --due (red) only for real deadlines · --warn for "needs a look".
+   Light is the :root value of each light-dark() pair. Dark themes only change the surfaces and the accent. */
+/* type: Mona Sans in two widths, digits from Geist (both SIL Open Font License). Each width is its own family name, because the `font`
+   shorthand resets font-stretch. Mona's equal-width digits have a slashed zero; Geist's are plain, so times line up and stay easy to read. */
+@font-face { font-family: "Mona Text"; src: url(fonts/mona-sans.woff2) format("woff2"); font-weight: 200 900; font-stretch: 100%; font-display: swap; }
+@font-face { font-family: "Mona Text"; src: url(fonts/geist.woff2) format("woff2"); font-weight: 200 900; font-stretch: 100%; font-display: swap; unicode-range: U+30-39; }
+@font-face { font-family: "Mona Display"; src: url(fonts/mona-sans.woff2) format("woff2"); font-weight: 200 900; font-stretch: 121%; font-display: swap; }
+@font-face { font-family: "Geist Num"; src: url(fonts/geist.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+:root { --sans: "Mona Text", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; --display: "Mona Display", var(--sans); --num: "Geist Num", var(--sans); }
+
+:root {
+  color-scheme: light dark;
+  /* surfaces */
+  --bg: light-dark(#f7f8fa, var(--d-bg));
+  --surface: light-dark(#ffffff, var(--d-surface));   /* the hero, dialogs and other real cards */
+  --raise: light-dark(#ffffff, var(--d-raise));
+  --inset: light-dark(#eef0f4, var(--d-inset));
+  --side: light-dark(#f0f1f5, var(--d-side));
+  --card: var(--surface);                             /* what the current element sits on; open sections set it to --bg */
+  --glass: var(--surface);
+  --hover: light-dark(rgb(20 25 45 / .045), rgb(255 255 255 / .05));
+  /* text: four steps, all readable */
+  --ink: light-dark(#14161c, #eef0f6);
+  --ink-2: light-dark(#363b47, color-mix(in oklab, #c8cedb 94%, var(--acc)));
+  --mute: light-dark(#525866, color-mix(in oklab, #aab1c0 92%, var(--acc)));
+  --faint: light-dark(#5f6574, color-mix(in oklab, #969eb0 92%, var(--acc)));
+  /* lines: dividers are decoration, --edge outlines controls, bars and dials */
+  --line: light-dark(#e2e4ea, rgb(255 255 255 / .09));
+  --line-2: light-dark(#d2d5dd, rgb(255 255 255 / .15));
+  --edge: light-dark(#7f8696, color-mix(in oklab, #717a8e 92%, var(--acc)));
+  /* accent */
+  --acc: light-dark(#2f55d4, var(--d-acc));
+  --on-acc: light-dark(#ffffff, var(--d-on));
+  --lav: color-mix(in oklab, var(--acc) 13%, var(--surface));
+  --lav-ink: light-dark(color-mix(in oklab, var(--acc) 88%, #000), color-mix(in oklab, var(--acc) 82%, #fff));
+  --sage: var(--lav); --sage-ink: var(--lav-ink);     /* "done" is the accent too */
+  /* status */
+  --due: light-dark(#bd2440, #ff8593);
+  --due-soft: light-dark(#fce9ec, color-mix(in oklab, #ff5c70 17%, var(--surface)));
+  --warn: light-dark(#7d5000, #f0bf6a);
+  --warn-soft: light-dark(#fbf0db, color-mix(in oklab, #f0b24a 14%, var(--surface)));
+  /* dark theme: Nova is the default */
+  --d-bg: #070a12; --d-side: #05070d; --d-surface: #0e1321; --d-raise: #182036; --d-inset: #0a0e19; --d-acc: #7f9dff; --d-on: #050a1f;
+}
+[data-theme=light] { color-scheme: light; }
+[data-theme=dark] { color-scheme: dark; }
+[data-palette=aurora]   { --d-bg: #0a0d0e; --d-side: #070a0b; --d-surface: #111719; --d-raise: #1a2224; --d-inset: #0c1112; --d-acc: #5fe3c0; --d-on: #04241b; }
+[data-palette=midnight] { --d-bg: #0a0b10; --d-side: #07080c; --d-surface: #12141d; --d-raise: #1b1f2b; --d-inset: #0d0f16; --d-acc: #8db4ff; --d-on: #0a1a3d; }
+[data-palette=orchid]   { --d-bg: #0d0b11; --d-side: #0a080d; --d-surface: #17131e; --d-raise: #221c2c; --d-inset: #110e17; --d-acc: #c9a2ff; --d-on: #26103f; }
+[data-palette=ember]    { --d-bg: #0f0c0b; --d-side: #0b0908; --d-surface: #1a1413; --d-raise: #271e1c; --d-inset: #130f0e; --d-acc: #ffa477; --d-on: #3a1606; }
+[data-palette=plum]     { --d-bg: #0c0c0f; --d-side: #09090b; --d-surface: #141419; --d-raise: #1f1f27; --d-inset: #0f0f14; --d-acc: #a59cff; --d-on: #120f2b; }
+
+/* A category's own colour arrives as --k. --c is that colour made visible on this theme; --c-dim is its "not done yet" version. */
+[style*="--k:"] {
+  --c: light-dark(color-mix(in oklab, var(--k) 74%, #000), color-mix(in oklab, var(--k) 70%, #fff));
+  --c-dim: light-dark(oklch(from color-mix(in oklab, var(--k) 93%, #000) min(l, .63) c h), color-mix(in oklab, var(--k) 96%, #fff));
+}

@@ -1,0 +1,42 @@
+/* glass.css: the add box and every dropdown. With the 3D sky on, panels take the colours of the night in every palette, and only the accent changes. */
+@property --turn { syntax: "<angle>"; inherits: false; initial-value: 215deg; }
+html.fx[data-dark][data-palette] { --d-bg: #070912; --d-side: #070912; --d-surface: #0f1320; --d-raise: #1a2033; --d-inset: #0b0e19; }
+
+/* ---------- the add box ---------- */
+.add-line { position: relative; gap: 12px; min-height: 64px; padding: 9px 10px; border: 1px solid transparent; border-radius: 20px; --fill: color-mix(in oklab, var(--acc) 5%, color-mix(in oklab, var(--card) 88%, transparent));
+  background: linear-gradient(var(--fill), var(--fill)) padding-box, linear-gradient(var(--bg), var(--bg)) padding-box, conic-gradient(from var(--turn), color-mix(in oklab, var(--acc) 85%, var(--ink)), var(--edge) 22% 50%, color-mix(in oklab, var(--acc) 60%, var(--edge)) 62%, var(--edge) 78%, color-mix(in oklab, var(--acc) 85%, var(--ink))) border-box;
+  box-shadow: 0 14px 34px -18px color-mix(in oklab, var(--acc) 55%, transparent), inset 0 1px 0 color-mix(in oklab, var(--ink) 9%, transparent); transition: box-shadow .25s, --turn .9s var(--ease); }
+.add-line:hover { --turn: 260deg; }
+.add-line:focus-within { --turn: 575deg; border-color: transparent; box-shadow: 0 0 0 3px color-mix(in oklab, var(--acc) 18%, transparent), 0 18px 44px -16px color-mix(in oklab, var(--acc) 75%, transparent), inset 0 1px 0 color-mix(in oklab, var(--ink) 12%, transparent); }
+.add-ic, .add-line:focus-within .add-ic { position: relative; flex: none; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: var(--on-acc);
+  background: radial-gradient(circle at 34% 28%, color-mix(in oklab, var(--acc) 45%, #fff), var(--acc) 48%, color-mix(in oklab, var(--acc) 72%, #0a0d1c)); box-shadow: 0 0 20px -3px color-mix(in oklab, var(--acc) 70%, transparent), inset 0 0 0 1px rgb(255 255 255 / .22); transition: rotate .45s var(--ease), box-shadow .25s; }
+.add-ic .ic { width: 20px; height: 20px; stroke-width: 2.4; } .add-line:focus-within .add-ic { rotate: 90deg; box-shadow: 0 0 28px 0 color-mix(in oklab, var(--acc) 85%, transparent), inset 0 0 0 1px rgb(255 255 255 / .3); } .add-line[data-form=dl]:focus-within .add-ic { rotate: none; }
+.add-line > input[type=text] { font-size: 18px; font-weight: 500; padding-left: 2px; } .add-line > input[type=text]::placeholder { font-weight: 450; color: var(--mute); }
+.add-line > .btn { height: 44px; padding: 0 20px; border-radius: 13px; font-weight: 620; }
+.add:has(#nt:not(:placeholder-shown)) .add-line > .btn:not(.primary) { border-color: var(--acc); box-shadow: 0 0 18px -4px var(--acc); }
+/* what it understood: a tray that opens under the box once there is something to say */
+.add-hint { padding: 0 6px; border-radius: 16px; border: 1px solid transparent; transition: background-color .25s, border-color .25s, padding .25s var(--ease); }
+.add:has(#nt:not(:placeholder-shown)) .add-hint { padding: 10px 14px; border-color: var(--line-2); background-color: color-mix(in oklab, var(--card) 90%, transparent); }
+.chip { height: auto; min-height: 44px; max-width: 100%; padding: 9px 14px; line-height: 1.45; white-space: normal; text-align: left; border-radius: 22px; border-color: color-mix(in oklab, var(--acc) 38%, var(--edge)); background: color-mix(in oklab, var(--acc) 11%, var(--card)); transition: border-color .15s, background-color .15s, box-shadow .15s; }
+.chip:hover { border-color: var(--acc); background: color-mix(in oklab, var(--acc) 18%, var(--card)); box-shadow: 0 0 16px -5px var(--acc); } .chip.link, .chip.link:hover { background: none; border-color: transparent; box-shadow: none; }
+.chip[style]::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 9px var(--c); vertical-align: 1px; }
+.add-more { gap: 12px; margin-top: 10px; padding: 14px; border-radius: 16px; border: 1px solid var(--line-2); background: color-mix(in oklab, var(--card) 90%, transparent); }
+.add-more label:first-child { flex: 1 1 220px; max-width: 340px; } .add-more select { width: 100%; }
+
+/* ---------- fields and dropdowns ---------- */
+.field:not(textarea):not(.add-line > input) { border-radius: 12px; } input.field:is([type=date], [type=time]) { cursor: pointer; accent-color: var(--acc); } input.field::-webkit-calendar-picker-indicator { opacity: .75; cursor: pointer; } input.field:hover::-webkit-calendar-picker-indicator { opacity: 1; }
+@supports (appearance: base-select) {
+  select.field, select.field::picker(select) { appearance: base-select; }
+  select.field { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 12px; background: var(--card); } select.field:open { border-color: var(--acc); box-shadow: 0 0 0 3px color-mix(in oklab, var(--acc) 18%, transparent); }
+  select.field::picker-icon { content: ""; flex: none; width: 9px; height: 9px; margin: 0 3px 5px 0; border: solid var(--mute); border-width: 0 2px 2px 0; border-radius: 1px; rotate: 45deg; transition: rotate .25s var(--ease), border-color .15s; } select.field:open::picker-icon { rotate: 225deg; margin-bottom: -4px; border-color: var(--acc); }
+  select.field::picker(select) { margin-block: 8px; padding: 7px; max-height: min(420px, 60vh); overflow: auto; scrollbar-width: thin; border-radius: 18px; border: 1px solid color-mix(in oklab, var(--acc) 34%, var(--edge)); color: var(--ink); background: linear-gradient(color-mix(in oklab, var(--acc) 7%, var(--raise)), var(--raise) 90px);
+    box-shadow: 0 24px 60px -12px rgb(0 0 0 / .55), 0 0 40px -18px var(--acc); opacity: 0; translate: 0 -8px; transition: opacity .16s, translate .24s var(--ease), display .24s allow-discrete, overlay .24s allow-discrete; }
+  select.field::picker(select):popover-open { opacity: 1; translate: none; } @starting-style { select.field::picker(select):popover-open { opacity: 0; translate: 0 -8px; } }
+  select.field option { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px 0 12px; border-radius: 12px; background: none; font-size: 16px; font-weight: 500; cursor: pointer; }
+  select.field option[style]::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+  select.field option:is(:hover, :focus-visible) { outline: 0; background: color-mix(in oklab, var(--acc) 14%, transparent); } select.field option:focus-visible { box-shadow: inset 0 0 0 2px var(--acc); } select.field option:checked { font-weight: 640; background: color-mix(in oklab, var(--acc) 20%, transparent); }
+  select.field option::checkmark { order: 2; margin-left: auto; color: var(--acc); }
+}
+@media (max-width: 620px) { .add-line { min-height: 0; padding: 9px; } .add-line > input[type=text] { flex-basis: calc(100% - 60px); font-size: 16px; } .add-line > .btn { margin-left: 0; } .add-more label:first-child { max-width: none; } }
+@media (prefers-reduced-motion: reduce) { .add-line, .add-ic, .add-hint, select.field::picker(select), select.field::picker-icon { transition: none !important; } .add-line:focus-within .add-ic { rotate: none; } }
+@media (forced-colors: active) { .add-line { border-color: CanvasText; } }
