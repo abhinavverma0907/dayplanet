@@ -40,3 +40,5 @@ html.fx[data-dark][data-palette] { --d-bg: #070912; --d-side: #070912; --d-surfa
 @media (max-width: 620px) { .add-line { min-height: 0; padding: 9px; } .add-line > input[type=text] { flex-basis: calc(100% - 60px); font-size: 16px; } .add-line > .btn { margin-left: 0; } .add-more label:first-child { max-width: none; } }
 @media (prefers-reduced-motion: reduce) { .add-line, .add-ic, .add-hint, select.field::picker(select), select.field::picker-icon { transition: none !important; } .add-line:focus-within .add-ic { rotate: none; } }
 @media (forced-colors: active) { .add-line { border-color: CanvasText; } }
+/* a long time in the middle of the ring, like "In 2 h 30 min", stays clear of the ring */
+.dc > b.long { font-size: clamp(24px, 2.3vw, 32px); } @media (max-width: 620px) { .dc > b.long { font-size: 19px; } }

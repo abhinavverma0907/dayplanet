@@ -69,7 +69,7 @@ function parseItem(v) {
 /* ---------- loading and saving ---------- */
 function status(text, state) { const s = $("#save"); s.textContent = text; s.dataset.state = state; }
 async function pull() {          // read the newest data.json; true if it brought anything new. Never replaces unsaved changes.
-  const n = edits, r = await fetch("/api/data"); if (!r.ok) throw new Error(r.status);
+  const n = edits, r = await fetch("api/data"); if (!r.ok) throw new Error(r.status);
   const d = normalize(await r.json()), t = r.headers.get("ETag");
   if (D && (dirty || saving || n !== edits || t === tag)) return false;
   D = d; base = structuredClone(d); tag = t; return true;
@@ -82,9 +82,9 @@ async function load() {
   if (F) runFocus();
   startAuto();
   loadContests(); setInterval(loadContests, 18e5);
-  fetch("/api/cf").then(r => r.json()).then(c => { if (!c.error) { cfs = c; render(); } }).catch(() => {});
+  fetch("api/cf").then(r => r.json()).then(c => { if (!c.error) { cfs = c; render(); } }).catch(() => {});
 }
-function loadContests() { fetch("/api/contests").then(r => r.json()).then(c => { if (same(c, contests)) return; contests = c; if (!document.activeElement?.closest?.(".field")) render(); }).catch(() => {}); }     // offline: keep the list we have
+function loadContests() { fetch("api/contests").then(r => r.json()).then(c => { if (same(c, contests)) return; contests = c; if (!document.activeElement?.closest?.(".field")) render(); }).catch(() => {}); }     // offline: keep the list we have
 function save() {
   edits++; dirty = true; status("Saving…", "busy");
   clearTimeout(saveT); saveT = setTimeout(flush, 400);
@@ -99,7 +99,7 @@ async function push() {
   try {
     while (dirty) {
       const sent = edits, body = JSON.stringify(D, null, 1);
-      const r = await fetch("/api/data", {method: "POST", headers: {"Content-Type": "application/json", "If-Match": tag}, body});
+      const r = await fetch("api/data", {method: "POST", headers: {"Content-Type": "application/json", "If-Match": tag}, body});
       if (r.status === 409) {     // data.json changed elsewhere: keep both sets of changes, then save again
         const theirs = normalize(await r.json()); D = merge3(base, D, theirs); base = structuredClone(theirs); tag = r.headers.get("ETag"); merged = true; continue;
       }

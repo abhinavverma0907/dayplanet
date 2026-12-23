@@ -25,7 +25,7 @@ async function saveSetup(f) {
     rows.forEach(([k, name, color], i) => next[k || `c-${Date.now().toString(36)}${i}`] = {name, color}); if (cf) next.cf ||= {name: "Codeforces", color: "#2f6fdf"}; D.tracks = next;
   });
   setupDlg().close(); await saveNow(); render(); if (!first && steps.length) toast("Setup saved", undoing(steps));
-  if (cf !== was) { cfs = null; contests = []; if (cf) { loadContests(); fetch("/api/cf").then(r => r.json()).then(c => { if (!c.error) { cfs = c; render(); } }).catch(() => {}); } else render(); }
+  if (cf !== was) { cfs = null; contests = []; if (cf) { loadContests(); fetch("api/cf").then(r => r.json()).then(c => { if (!c.error) { cfs = c; render(); } }).catch(() => {}); } else render(); }
 }
 setupDlg().addEventListener("click", e => {
   const b = e.target.closest("[data-setup]"), ul = setupDlg().querySelector(".su-cats ul"); if (!b) return;

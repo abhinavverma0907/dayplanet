@@ -4,9 +4,13 @@ A day planner that answers one question first: **what do I do now?**
 
 It runs on your own computer, keeps everything in one file you own, and draws your day as a glowing 3D ring under a sky that follows the real time.
 
-![The Day screen: a 3D ring of tasks, the current task and a timeline](docs/day.jpg)
+[![A short tour: the day opens as a ring, a task is added, an overfull day is fixed, and everything gets done](docs/tour.webp)](docs/tour.mp4)
 
-## Try it
+*[Watch the whole tour](docs/tour.mp4) (34 seconds, no sound). It shows the demo, with an invented person called Robin. It was recorded in slow motion and played back at normal speed, and it skips the time between the first finished task and the last.*
+
+**[Try it in your browser](https://abhinavverma0907.github.io/dayplanet/)**, with nothing to install. Your changes stay in that tab.
+
+## Run it
 
 You need Python 3.9 or newer. There is nothing to install.
 
@@ -36,6 +40,7 @@ Every change can be undone. There is no AI in it: the planning is plain rules th
 |---|---|
 | ![Home](docs/home.jpg) | ![Goals](docs/goals.jpg) |
 | ![Month](docs/month.jpg) | ![Insights](docs/insights.jpg) |
+| ![Day](docs/day.jpg) | |
 
 ## Your data
 
@@ -88,6 +93,7 @@ Plain JavaScript, CSS and the Python standard library. There is no build step: e
 | Where | What |
 |---|---|
 | `dayplanet.py` | the server: serves `app/`, saves the data |
+| `web/` | the browser demo: `python3 web/build.py` puts it in `_site/` |
 | `app/core.js` | the planning rules, with no page code, so they can be tested alone |
 | `app/app.js` and the other scripts | the screens |
 | `app/scene/` | the sky, the ring and the particles, with Three.js |

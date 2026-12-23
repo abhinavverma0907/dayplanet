@@ -79,7 +79,7 @@ function nowBox(iso, p) {
 }
 /* The middle of the dial: the state, the time and the percentage. The task itself stands next to it. With an id it describes that block instead. */
 function centre(iso, p, id = "") {
-  const [a, b] = count(peek(iso)), show = m => `<div class="dc ${m.tone || ""}"><small>${m.eye}</small>${m.t && m.big ? "" : `<h2>${esc(m.head)}</h2>`}${m.big ? `<b>${m.big.replace(/ left$/, "")}</b>` : ""}${m.tone === "peek" ? `<span>${m.sub}</span>` : m.t && m.tone ? "<span>left</span>" : ""}${b && m.tone !== "peek" ? `<i class="dc-pct">${Math.round(100 * a / b)}%</i><em>${a} of ${b} done</em>` : ""}</div>`;
+  const [a, b] = count(peek(iso)), show = m => `<div class="dc ${m.tone || ""}"><small>${m.eye}</small>${m.t && m.big ? "" : `<h2>${esc(m.head)}</h2>`}${m.big ? `<b ${m.big.replace(/ left$/, "").length > 9 ? `class="long"` : ""}>${m.big.replace(/ left$/, "")}</b>` : ""}${m.tone === "peek" ? `<span>${m.sub}</span>` : m.t && m.tone ? "<span>left</span>" : ""}${b && m.tone !== "peek" ? `<i class="dc-pct">${Math.round(100 * a / b)}%</i><em>${a} of ${b} done</em>` : ""}</div>`;
   const x = id && p.blocks.find(y => y.t.id === id), t = x?.t || id && peek(iso).tasks.find(y => y.id === id); if (!t) return show(moment(iso, p));
   return show({eye: x ? stateOf(x, p) : t.carried ? "Moved on" : `No room before ${hm(p.end)}`, head: title(t), big: x ? span(x.a, x.b) : duration(minsLeft(t)), sub: `${esc(track(t.track).name)}${x && t.mins ? `, ${duration(t.mins)}` : ""}${carries(t) ? `, carried ${carries(t) > 1 ? carries(t) + " times" : "over"}` : ""}`, tone: "peek"});
 }

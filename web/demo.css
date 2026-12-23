@@ -1,0 +1,4 @@
+/* demo.css: the note at the top of the web demo */
+.web-demo { position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 16px auto -12px; width: min(1112px, calc(100% - 88px)); padding: 8px 10px 8px 18px; border-radius: 16px; border: 1px solid var(--line-2); background: color-mix(in oklab, var(--card) 88%, transparent); font-size: 16px; color: var(--ink-2); }
+.web-demo p { flex: 1 1 260px; margin: 0; } .web-demo b { color: var(--ink); } html.opening .web-demo, html.focusing .web-demo { opacity: 0; pointer-events: none; }
+@media (max-width: 620px) { .web-demo { width: calc(100% - 32px); margin-bottom: 0; padding: 12px 14px; } }

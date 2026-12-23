@@ -2,7 +2,7 @@
    ({q: text, a: author, w: work and place, t: translator, when: m morning, n night, h a full or slipping day, d all done}).
    The card picks one that suits the moment and keeps it for that part of the day. "Another" walks through all of them. */
 let thoughts = [], thoughtStep = 0, thoughtOpen = false;
-fetch("/app/thoughts.json").then(r => r.ok ? r.json() : []).then(l => { thoughts = Array.isArray(l) ? l.filter(x => x?.q && x?.a) : []; if (typeof D !== "undefined" && D && view === "home") render(); }).catch(() => {});
+fetch("app/thoughts.json").then(r => r.ok ? r.json() : []).then(l => { thoughts = Array.isArray(l) ? l.filter(x => x?.q && x?.a) : []; if (typeof D !== "undefined" && D && view === "home") render(); }).catch(() => {});
 
 const THOUGHT_FOR = {m: "To start the day", n: "For the end of the day", h: "For a full day", d: "After a finished day", "": "Thought for today"};
 function thoughtMoment(iso) {

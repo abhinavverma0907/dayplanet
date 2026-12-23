@@ -6,3 +6,6 @@ data.json
 data-*.json
 backups/
 .dayplanet/
+
+# the built web demo
+_site/

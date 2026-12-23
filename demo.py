@@ -8,6 +8,12 @@ TRACKS = {"algo": ("Algorithms", "#2f6fdf"), "os": ("Operating systems", "#1f9e6
 POOL = [("algo", "Two pointers, 3 problems", 60), ("os", "Read chapter 4: threads", 45), ("app", "Fix the login form", 40), ("fit", "Run 5 km", 35),
         ("read", "Read 20 pages", 30), ("os", "Lab 2: a small shell", 90), ("app", "Write tests for the parser", 60), ("algo", "Binary search, 4 problems", 75), ("fit", "Stretch and core", 20)]
 
+TOPICS = [[("os", "Processes"), ("algo", "Arrays")],
+          [("os", "Threads"), ("algo", "Two pointers")],
+          [("os", "Scheduling"), ("algo", "Sliding window")],
+          [("os", "Locks"), ("app", "Search page")],
+          [("app", "Release")]]
+
 
 def demo(now=None):
     now = now or datetime.datetime.now()
@@ -16,7 +22,7 @@ def demo(now=None):
     ids = iter(range(1, 999))
     task = lambda track, text, mins, slot="Any gap", **k: {"id": f"t{next(ids)}", "text": text, "track": track, "mins": mins, "slot": slot, "done": False, **k}
     steps = lambda *s: [{"text": t, "done": x} for t, x in s]
-    d["settings"].update(name="Robin", dayEnd="23:30", practice="Mental maths", ready=True)
+    d["settings"].update(name="Robin", dayEnd="23:30", practice="Mental maths", ready=True, autoDay=day(0))
     d["tracks"] = {k: {"name": n, "color": c} for k, (n, c) in TRACKS.items()}
     for n in range(-16, 0):
         tasks = []
@@ -44,6 +50,6 @@ def demo(now=None):
         {"id": "g2", "track": "os", "text": "Finish labs 1 to 4", "target": 4, "value": 1, "steps": steps(("Lab 1: processes", True), ("Lab 2: a small shell", False), ("Lab 3: a scheduler", False), ("Lab 4: locks", False))},
         {"id": "g3", "track": "app", "text": "Ship version 0.3", "target": 3, "value": 2, "steps": steps(("Login", True), ("Parser tests", True), ("Search page", False))},
         {"id": "g4", "track": "fit", "text": "Run 40 km", "target": 40, "value": 27}, {"id": "g5", "track": "read", "text": "Finish two books", "target": 2, "value": 2}]
-    for w, l in zip(d["month"]["weeks"], [[("os", "Processes"), ("algo", "Arrays")], [("os", "Threads"), ("algo", "Two pointers")], [("os", "Scheduling"), ("algo", "Sliding window")], [("os", "Locks"), ("app", "Search page")], [("app", "Release")]]):
+    for w, l in zip(d["month"]["weeks"], TOPICS):
         w["steps"] = [{"track": k, "text": t, "done": False} for k, t in l]
     return d
