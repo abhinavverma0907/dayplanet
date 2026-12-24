@@ -50,13 +50,13 @@ function dial(iso, p) {
     ${centre(iso, p)}</div>`;
 }
 /* What matters at this moment: the focus session, what is on now, or what comes next. Shown at the top of Day and Home, and shorter in the dial.
-   {eye, ask, head, big, sub, tone, t}: ask is eye as the answer to "what do I do now?"; big and sub are markup; t is the task to start. */
+   {eye, ask, head, big, sub, tone, t}: ask is eye as the answer to "what do I do now?" (an empty eye leaves the word out of the dial); big and sub are markup; t is the task to start. */
 function moment(iso, p) {
   const [a, b] = count(peek(iso)), say = (eye, head, big = "", sub = "", tone = "", t = null, ask = eye) => ({eye, ask, head, big, sub, tone, t});
   if (F && F.iso === iso && findTask(iso, F.id)) return say(F.since ? "Focusing" : "Paused", title(findTask(iso, F.id)), `<span data-focus-left>${mmss(F.total - elapsed())}</span>`, "left in this session", "on", findTask(iso, F.id));
   if (p.when !== "live") {
     const first = p.blocks[0]; if (!b) return p.when === "past" ? say("That day", "Nothing was planned") : say("Free", "Nothing planned yet");
-    return p.when === "past" ? say("That day", a === b ? "Everything got done" : `${plural(b - a, "task")} left unfinished`) : say("Planned", plural(b - a, "task"), duration(p.work), first ? `First at ${hm(first.a)}` : "");
+    return p.when === "past" ? say("That day", a === b ? "Everything got done" : `${plural(b - a, "task")} left unfinished`) : say("", plural(b - a, "task"), duration(p.work), first ? `First at ${hm(first.a)}` : "", "", null, "Planned");
   }
   const on = p.blocks.find(x => x.state === "now"), next = p.blocks.find(x => x.state === "later");
   if (on) return say("Now", title(on.t), `${duration(Math.max(1, Math.round((on.b - p.now) * 60)))} left`, `Until ${hm(on.b)}`, "on", on.t, "Do this now");
@@ -79,7 +79,7 @@ function nowBox(iso, p) {
 }
 /* The middle of the dial: the state, the time and the percentage. The task itself stands next to it. With an id it describes that block instead. */
 function centre(iso, p, id = "") {
-  const [a, b] = count(peek(iso)), show = m => `<div class="dc ${m.tone || ""}"><small>${m.eye}</small>${m.t && m.big ? "" : `<h2>${esc(m.head)}</h2>`}${m.big ? `<b ${m.big.replace(/ left$/, "").length > 9 ? `class="long"` : ""}>${m.big.replace(/ left$/, "")}</b>` : ""}${m.tone === "peek" ? `<span>${m.sub}</span>` : m.t && m.tone ? "<span>left</span>" : ""}${b && m.tone !== "peek" ? `<i class="dc-pct">${Math.round(100 * a / b)}%</i><em>${a} of ${b} done</em>` : ""}</div>`;
+  const [a, b] = count(peek(iso)), show = m => `<div class="dc ${m.tone || ""}">${m.eye ? `<small>${m.eye}</small>` : ""}${m.t && m.big ? "" : `<h2>${esc(m.head)}</h2>`}${m.big ? `<b ${m.big.replace(/ left$/, "").length > 9 ? `class="long"` : ""}>${m.big.replace(/ left$/, "")}</b>` : ""}${m.tone === "peek" ? `<span>${m.sub}</span>` : m.t && m.tone ? "<span>left</span>" : ""}${b && m.tone !== "peek" ? `<i class="dc-pct">${Math.round(100 * a / b)}%</i><em>${a} of ${b} done</em>` : ""}</div>`;
   const x = id && p.blocks.find(y => y.t.id === id), t = x?.t || id && peek(iso).tasks.find(y => y.id === id); if (!t) return show(moment(iso, p));
   return show({eye: x ? stateOf(x, p) : t.carried ? "Moved on" : `No room before ${hm(p.end)}`, head: title(t), big: x ? span(x.a, x.b) : duration(minsLeft(t)), sub: `${esc(track(t.track).name)}${x && t.mins ? `, ${duration(t.mins)}` : ""}${carries(t) ? `, carried ${carries(t) > 1 ? carries(t) + " times" : "over"}` : ""}`, tone: "peek"});
 }
